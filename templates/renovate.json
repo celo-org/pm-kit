@@ -1,14 +1,16 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended"],
+  "extends": ["config:recommended", "security:minimumReleaseAgeNpm"],
   "rebaseWhen": "behind-base-branch",
   "lockFileMaintenance": { "enabled": true, "schedule": ["before 6am on monday"] },
   "prConcurrentLimit": 3,
   "packageRules": [
     {
-      "description": "Group non-major deps into one PR to reduce lockfile PR count",
+      "description": "Group non-major deps into one PR, refreshed once a week so an approval can survive until merge",
       "matchUpdateTypes": ["minor", "patch"],
-      "groupName": "non-major dependencies"
+      "groupName": "non-major dependencies",
+      "schedule": ["before 6am on monday"],
+      "updateNotScheduled": false
     },
     {
       "description": "Major bumps stay separate and need explicit review",
